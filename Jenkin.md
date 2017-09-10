@@ -7,7 +7,7 @@
 
 ##Run Jenkin Container using following command. 
 
-    docker run -d -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
+    docker run -d -p 8080:8080 -p 50000:50000 -v /var/jenkins:/var/jenkins_home jenkins/jenkins:lts
 
 This will automatically create a 'jenkins_home' volume on docker host, that will survive container stop/restart/deletion.
 
