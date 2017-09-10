@@ -13,6 +13,56 @@ This will automatically create a 'jenkins_home' volume on docker host, that will
 
 Avoid using a bind mount from a folder on host into /var/jenkins_home, as this might result in file permission issue. If you really need to bind mount jenkins_home, ensure that directory on host is accessible by the jenkins user in container (jenkins user - uid 1000) or use -u some_other_user parameter with docker run.
 
+## Password
+You need admin password to login Jenkin webportal, you can specifies the folder containing passwords (a file which is not in the repo):
+
+    -v `pwd`:/app
+
+    docker run -d -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts `pwd`:/app
+
+If no password specified Jenkin will automatically create the password. you can get this password from logs.
+
+    docker ps
+
+This gives you the containerid of your Jenkin image. pass this <ContainID> in below command
+
+    docker logs <ContainerID>
+
+The response are logs that start out like this:  
+
+    Running from: /usr/share/jenkins/jenkins.war
+    webroot: EnvVars.masterEnvVars.get("JENKINS_HOME")
+    Sep 02, 2016 1:21:46 AM org.eclipse.jetty.util.log.JavaUtilLog info
+    INFO: Logging initialized @845ms
+    Sep 02, 2016 1:21:46 AM winstone.Logger logInternal
+    INFO: Beginning extraction from war file
+    Sep 02, 2016 1:21:49 AM org.eclipse.jetty.util.log.JavaUtilLog warn
+    WARNING: Empty contextPath
+    Sep 02, 2016 1:21:49 AM org.eclipse.jetty.util.log.JavaUtilLog info
+    INFO: jetty-9.2.z-SNAPSHOT
+    Jenkins home directory: /var/jenkins_home found at: EnvVars.masterEnvVars.get("JENKINS_HOME")
+
+Then this appears in the log:  
+
+    *************************************************************
+    *************************************************************
+    *************************************************************
+    
+    Jenkins initial setup is required. An admin user has been created and a password generated.
+    Please use the following password to proceed to installation:
+    
+    db1b32b17f8d4c3c8d6c9db0cd893a14
+    
+    This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
+    
+    *************************************************************
+    *************************************************************
+    *************************************************************
+
+
+Highlight the password and press Ctrl+C to copy it to somewhere so that you can use this when you need it.
+
+
 ## Backing up data
 
 If you bind mount in a volume - you can simply back up that directory
